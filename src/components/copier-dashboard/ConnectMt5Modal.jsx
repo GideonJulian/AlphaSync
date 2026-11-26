@@ -262,10 +262,10 @@ function ConnectMt5Modal({ open, onClose }) {
                     }}
                     onKeyDown={handleBrokerKeyDown}
                     placeholder="Type or paste your broker name"
-                    className={`min-h-11 w-full rounded-lg border bg-alpha-white py-2 pl-10 pr-12 text-sm text-alpha-black outline-none transition focus:ring-2 ${
+                    className={`min-h-11 w-full rounded-lg border bg-alpha-white py-2 pl-10 pr-12 text-sm text-alpha-black outline-none ${
                       errors.broker
-                        ? 'border-red-700 focus:border-red-700 focus:ring-red-700/10'
-                        : 'border-alpha-border focus:border-alpha-navy focus:ring-alpha-navy/10'
+                        ? 'border-red-700'
+                        : 'border-alpha-border'
                     }`}
                   />
                   <button

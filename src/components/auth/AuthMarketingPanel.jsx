@@ -36,17 +36,17 @@ function SignalFeed() {
           <path
             d="M0,8 L40,8 L50,2 L60,14 L70,8 L120,8 L130,4 L138,12 L146,8 L200,8"
             fill="none"
-            stroke="#E5E5E5"
+            stroke="#A3B1C6"
             strokeWidth="1.5"
           />
           <path
             d="M0,8 L40,8 L50,2 L60,14 L70,8 L120,8 L130,4 L138,12 L146,8"
             fill="none"
-            stroke="#14213D"
+            stroke="#6C63FF"
             strokeDasharray="4 2"
             strokeWidth="1.5"
           />
-          <circle cx="146" cy="8" fill="#FCA311" r="3" />
+          <circle cx="146" cy="8" fill="#38B2AC" r="3" />
         </svg>
       </div>
       <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-alpha-black">
@@ -129,7 +129,7 @@ function AuthMarketingPanel() {
 
       <div className="my-10 max-w-lg lg:my-auto">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-alpha-border bg-alpha-border/30 px-3 py-1 text-xs font-semibold text-alpha-navy">
-          <span className="size-2 animate-pulse rounded-full bg-alpha-orange motion-reduce:animate-none" />
+          <span className="size-2 rounded-full bg-alpha-orange" />
           <span className="text-[11px] uppercase tracking-wider">
             Institutional Grade Sync
           </span>

@@ -13,7 +13,7 @@ function NavigationItem({ item, variant }) {
             ? 'font-bold text-alpha-navy'
             : 'font-medium text-alpha-navy/70'
         }`
-      : 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-alpha-navy/70 transition-colors hover:bg-alpha-border/50 hover:text-alpha-navy'
+      : 'flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-alpha-navy/70 transition-colors hover:bg-alpha-border/50 hover:text-alpha-navy'
 
   if (item.disabled || (!item.href && !item.to)) {
     return (
@@ -38,7 +38,7 @@ function NavigationItem({ item, variant }) {
             isActive
               ? variant === 'top'
                 ? 'font-bold text-alpha-navy'
-                : 'bg-alpha-navy font-semibold text-alpha-white'
+                : 'bg-alpha-orange font-semibold text-alpha-white shadow-sm'
               : ''
           }`
         }
@@ -55,7 +55,7 @@ function NavigationItem({ item, variant }) {
       aria-current={item.active ? 'page' : undefined}
       className={`${className} ${
         item.active && variant !== 'top'
-          ? 'bg-alpha-navy font-semibold text-alpha-white'
+          ? 'bg-alpha-orange font-semibold text-alpha-white shadow-sm'
           : ''
       }`}
     >

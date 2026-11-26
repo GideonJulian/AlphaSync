@@ -3,7 +3,7 @@ import Button from '../ui/Button.jsx'
 
 function TraderStrategyCard({ onView, strategy, featured = false }) {
   return (
-    <article className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-alpha-border bg-alpha-white p-4 shadow-sm transition-shadow duration-200 hover:shadow-md md:gap-5 md:rounded-xl md:p-5 sm:p-6">
+    <article className="flex h-full flex-col justify-between gap-4 rounded-xl border border-alpha-border bg-alpha-white p-4 transition-colors duration-200 hover:border-alpha-navy/30 md:gap-5 md:p-5">
       <div>
         <div className="mb-4 flex items-center justify-between gap-2 md:mb-5 md:items-start md:gap-3">
           <div className="flex min-w-0 items-center gap-2.5 md:gap-3">
@@ -30,7 +30,7 @@ function TraderStrategyCard({ onView, strategy, featured = false }) {
 
         <div className="mb-4 grid grid-cols-3 gap-2 md:mb-5 md:grid-cols-2 md:gap-3 md:rounded-lg md:bg-alpha-border/30 md:p-3">
           <Metric
-            className="col-span-3 flex items-center justify-between rounded-xl bg-alpha-navy px-3.5 py-2.5 text-alpha-white md:col-span-1 md:block md:rounded-none md:bg-transparent md:p-0 md:text-alpha-black"
+            className="col-span-3 flex items-center justify-between rounded-lg bg-alpha-border/30 px-3.5 py-2.5 md:col-span-1 md:block md:rounded-none md:bg-transparent md:px-0 md:py-0"
             label="30-day return"
             value={`+${strategy.return30d}%`}
             highlighted
@@ -62,10 +62,8 @@ function TraderStrategyCard({ onView, strategy, featured = false }) {
 
 function Metric({ className = '', highlighted = false, label, value }) {
   return (
-    <div className={`min-w-0 rounded-lg bg-alpha-border/20 p-2 md:rounded-none md:bg-transparent md:p-0 ${className}`}>
-      <p className={`truncate text-[9px] font-semibold uppercase tracking-wide md:text-[10px] ${
-        highlighted ? 'text-alpha-white/70 md:text-alpha-navy/60' : 'text-alpha-navy/60'
-      }`}>
+    <div className={`min-w-0 ${className}`}>
+      <p className="truncate text-[9px] font-semibold uppercase tracking-wide text-alpha-navy/60 md:text-[10px]">
         {label}
       </p>
       <p className={`mt-0.5 truncate font-bold md:mt-1 md:text-base ${

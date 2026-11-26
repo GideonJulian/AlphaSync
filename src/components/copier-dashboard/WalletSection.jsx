@@ -82,7 +82,7 @@ function WalletSummary({ onAddFunds }) {
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-alpha-navy text-alpha-orange">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-alpha-border/40 text-alpha-orange">
               <Wallet aria-hidden="true" className="size-[18px]" />
             </span>
             <h2 id="wallet-title" className="text-base font-semibold text-alpha-navy">
@@ -310,7 +310,7 @@ function AddFundsModal({ open, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-alpha-navy/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-alpha-navy/60 p-0 sm:items-center sm:p-4"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
@@ -366,7 +366,7 @@ function AddFundsModal({ open, onClose }) {
                   setNotice('')
                 }}
                 aria-invalid={Boolean(amount) && !amountIsValid}
-                className="h-14 w-full rounded-xl border border-alpha-border bg-alpha-border/30 pl-10 pr-16 text-lg font-bold text-alpha-navy outline-none focus:border-alpha-navy focus:ring-2 focus:ring-alpha-navy/10"
+                className="h-14 w-full rounded-xl border border-alpha-border bg-alpha-white pl-10 pr-16 text-lg font-bold text-alpha-navy outline-none"
               />
               <span className="absolute right-4 text-xs font-semibold text-alpha-navy/70">USD</span>
             </div>

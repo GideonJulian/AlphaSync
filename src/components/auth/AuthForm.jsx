@@ -3,6 +3,8 @@ import { useState } from 'react'
 
 const passwordMinimumLength = 6
 const passwordLengthMessage = 'Password must be at least 6 characters.'
+const authInputClassName =
+  'h-11 w-full rounded-lg border border-alpha-border bg-alpha-white px-3 text-sm text-alpha-black outline-none placeholder:text-alpha-placeholder disabled:opacity-50 sm:px-4'
 
 function getPasswordStrength(password) {
   if (password.length === 0) {
@@ -69,7 +71,7 @@ function AuthForm({
             autoComplete="name"
             placeholder="Alex Morgan"
             required
-            className="h-11 w-full rounded-lg border border-alpha-border bg-alpha-white px-3 text-sm text-alpha-black shadow-sm outline-none transition-all placeholder:text-alpha-navy/40 focus:border-alpha-navy focus:ring-1 focus:ring-alpha-navy disabled:opacity-50 motion-reduce:transition-none sm:px-4"
+            className={authInputClassName}
           />
         </div>
       )}
@@ -88,7 +90,7 @@ function AuthForm({
           autoComplete="email"
           placeholder="alex.morgan@example.com"
           required
-          className="h-11 w-full rounded-lg border border-alpha-border bg-alpha-white px-3 text-sm text-alpha-black shadow-sm outline-none transition-all placeholder:text-alpha-navy/40 focus:border-alpha-navy focus:ring-1 focus:ring-alpha-navy disabled:opacity-50 motion-reduce:transition-none sm:px-4"
+          className={authInputClassName}
         />
       </div>
 
@@ -126,7 +128,7 @@ function AuthForm({
             placeholder={registering ? 'At least 6 characters' : '••••••••••••'}
             minLength={passwordMinimumLength}
             required
-            className="h-11 w-full rounded-lg border border-alpha-border bg-alpha-white pl-3 pr-11 font-mono text-sm text-alpha-black shadow-sm outline-none transition-all placeholder:font-sans placeholder:text-alpha-navy/40 focus:border-alpha-navy focus:ring-1 focus:ring-alpha-navy motion-reduce:transition-none sm:pl-4"
+            className={`${authInputClassName} pl-3 pr-11 font-mono placeholder:font-sans sm:pl-4`}
           />
           <button
             type="button"

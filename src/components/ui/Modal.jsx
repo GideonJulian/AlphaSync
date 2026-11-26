@@ -19,7 +19,7 @@ function Modal({ children, className = '', mobileSheet = false, onClose, open, t
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex justify-center bg-alpha-black/50 ${
+      className={`fixed inset-0 z-50 flex justify-center bg-alpha-black/40 ${
         mobileSheet ? 'items-end p-0 md:items-center md:p-4' : 'items-center p-4'
       }`}
       onClick={(event) => {
@@ -31,7 +31,7 @@ function Modal({ children, className = '', mobileSheet = false, onClose, open, t
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         aria-label={title ? undefined : 'Dialog'}
-        className={`w-full max-w-lg rounded-xl border border-alpha-border bg-alpha-white p-6 text-alpha-black shadow-xl ${mobileSheet ? 'max-h-[90dvh] overflow-y-auto rounded-t-2xl md:rounded-xl' : ''} ${className}`}
+        className={`w-full max-w-lg rounded-2xl border border-alpha-border bg-alpha-white p-6 text-alpha-black shadow-xl ${mobileSheet ? 'max-h-[90dvh] overflow-y-auto rounded-t-2xl md:rounded-2xl' : ''} ${className}`}
       >
         {(title || onClose) && (
           <div className="mb-4 flex items-center justify-between gap-4">

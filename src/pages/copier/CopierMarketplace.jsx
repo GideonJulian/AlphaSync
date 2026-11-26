@@ -115,8 +115,8 @@ function CopierMarketplace() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-3 rounded-xl border border-alpha-border bg-alpha-white p-3 shadow-sm sm:p-4 md:flex-row md:items-center md:justify-between md:gap-4">
-                <label className="flex min-w-0 min-h-11 items-center gap-2 rounded-lg border border-alpha-border bg-alpha-border/20 px-3 py-2.5 transition-colors focus-within:border-alpha-navy md:w-96">
+              <div className="flex flex-col gap-3 rounded-xl border border-alpha-border bg-alpha-white p-3 sm:p-4 md:flex-row md:items-center md:justify-between md:gap-4">
+                <label className="flex min-h-11 min-w-0 items-center gap-2 md:w-96">
                   <Search aria-hidden="true" className="size-5 shrink-0 text-alpha-navy/60" />
                   <span className="sr-only">Search by trader or strategy name</span>
                   <input
@@ -124,7 +124,7 @@ function CopierMarketplace() {
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                     placeholder="Search trader or strategy..."
-                    className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-alpha-navy/50"
+                    className="min-h-11 min-w-0 flex-1 px-3 text-sm outline-none placeholder:text-alpha-placeholder"
                   />
                 </label>
                 <div className="flex items-center justify-between gap-3 md:justify-end">
@@ -182,7 +182,7 @@ function CopierMarketplace() {
                       id="marketplace-sort"
                       value={sortBy}
                       onChange={(event) => setSortBy(event.target.value)}
-                      className="rounded-lg border border-alpha-border bg-alpha-white px-3 py-2.5 text-sm font-medium text-alpha-navy outline-none focus:border-alpha-navy"
+                      className="min-h-11 rounded-lg border border-alpha-border bg-alpha-white px-3 text-sm font-medium text-alpha-navy outline-none"
                     >
                       {sortOptions.map((option) => (
                         <option key={option.value} value={option.value}>

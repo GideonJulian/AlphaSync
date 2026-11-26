@@ -67,7 +67,7 @@ const setupSteps = [
 
 function ConnectionDiagram() {
   return (
-    <div className="rounded-xl border border-alpha-border bg-alpha-white p-5 sm:p-6">
+    <div className="px-1 py-2 sm:px-2 sm:py-4">
       <div className="relative flex w-full items-center justify-between gap-2">
         <div className="z-10 flex min-w-[92px] flex-col items-center text-center">
           <div className="mb-2 flex size-14 items-center justify-center rounded-lg border-2 border-alpha-navy">
@@ -79,7 +79,7 @@ function ConnectionDiagram() {
         <div className="relative mx-1 flex min-w-0 flex-1 flex-col items-center justify-center">
           <div className="absolute top-1/2 w-full -translate-y-1/2 border-t-2 border-dashed border-alpha-border" />
           <span className="relative z-10 inline-flex items-center gap-1 rounded border border-alpha-border bg-alpha-white px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-alpha-navy/70">
-            <span className="size-1.5 animate-pulse rounded-full bg-alpha-orange motion-reduce:animate-none" />
+            <span className="size-1.5 rounded-full bg-alpha-orange" />
             256-bit Bridge
           </span>
         </div>
@@ -302,23 +302,23 @@ function PerformanceChart({ period, onPeriodChange }) {
           preserveAspectRatio="none"
           viewBox="0 0 1000 240"
         >
-          <line stroke="#E5E5E5" strokeDasharray="3 3" x1="0" x2="1000" y1="20" y2="20" />
-          <line stroke="#E5E5E5" strokeDasharray="3 3" x1="0" x2="1000" y1="80" y2="80" />
-          <line stroke="#E5E5E5" strokeDasharray="3 3" x1="0" x2="1000" y1="140" y2="140" />
-          <line stroke="#E5E5E5" x1="0" x2="1000" y1="200" y2="200" />
+          <line stroke="#A3B1C6" strokeDasharray="3 3" x1="0" x2="1000" y1="20" y2="20" />
+          <line stroke="#A3B1C6" strokeDasharray="3 3" x1="0" x2="1000" y1="80" y2="80" />
+          <line stroke="#A3B1C6" strokeDasharray="3 3" x1="0" x2="1000" y1="140" y2="140" />
+          <line stroke="#A3B1C6" x1="0" x2="1000" y1="200" y2="200" />
           <path
             d="M 0 200 C 100 190, 160 175, 250 160 C 340 145, 420 165, 520 120 C 620 75, 710 110, 800 65 C 880 25, 940 35, 1000 20 L 1000 200 L 0 200 Z"
-            fill="#14213D"
+            fill="#6C63FF"
             fillOpacity="0.06"
           />
           <path
             d="M 0 200 C 100 190, 160 175, 250 160 C 340 145, 420 165, 520 120 C 620 75, 710 110, 800 65 C 880 25, 940 35, 1000 20"
-            stroke="#14213D"
+            stroke="#6C63FF"
             strokeLinecap="round"
             strokeWidth="2.5"
           />
-          <circle cx="1000" cy="20" fill="#FCA311" r="5" stroke="#FFFFFF" strokeWidth="2" />
-          <circle cx="520" cy="120" fill="#14213D" r="3.5" stroke="#FFFFFF" strokeWidth="1.5" />
+          <circle cx="1000" cy="20" fill="#38B2AC" r="5" stroke="#FFFFFF" strokeWidth="2" />
+          <circle cx="520" cy="120" fill="#6C63FF" r="3.5" stroke="#FFFFFF" strokeWidth="1.5" />
         </svg>
         <div className="absolute right-4 top-2 flex items-center gap-2 rounded-lg bg-alpha-navy px-3 py-1.5 text-alpha-white">
           <span className="size-1.5 rounded-full bg-alpha-orange" />
@@ -537,11 +537,7 @@ function NewUserDashboard({
               {mobileSetupSteps.map((step, index) => (
                 <div
                   key={step.number}
-                  className={`flex items-center justify-between gap-3 rounded-lg border p-3 ${
-                    index === 0
-                      ? 'border-alpha-border bg-alpha-border/30'
-                      : 'border-alpha-border bg-alpha-white'
-                  }`}
+                  className="flex items-center justify-between gap-3 border-b border-alpha-border py-3 last:border-0"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <span
@@ -642,7 +638,7 @@ function NewUserDashboard({
 
           <section
             id="strategies"
-            className="flex flex-col gap-3 md:gap-6 md:rounded-xl md:border md:border-alpha-border md:bg-alpha-white md:p-8"
+            className="flex flex-col gap-3 md:gap-6"
           >
             <div className="flex items-end justify-between gap-2 md:hidden">
               <div>
@@ -732,7 +728,7 @@ function ExistingUserDashboard({
                   Good morning, Alex
                 </h1>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-alpha-border/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-alpha-navy">
-                  <span className="size-2 animate-pulse rounded-full bg-alpha-orange motion-reduce:animate-none" />
+                  <span className="size-2 rounded-full bg-alpha-orange" />
                   Copying Active
                 </span>
               </div>

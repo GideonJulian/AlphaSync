@@ -136,7 +136,7 @@ function PerformanceChart({ period, onPeriodChange, strategy, details }) {
           {[30, 90, 150, 210].map((y) => (
             <line
               key={y}
-              stroke="#E5E5E5"
+              stroke="#A3B1C6"
               strokeDasharray={y === 210 ? undefined : '4 4'}
               strokeWidth="1"
               x1="0"
@@ -145,21 +145,21 @@ function PerformanceChart({ period, onPeriodChange, strategy, details }) {
               y2={y}
             />
           ))}
-          <path d={paths.area} fill="#E5E5E5" fillOpacity="0.55" />
+          <path d={paths.area} fill="#8B84FF" fillOpacity="0.2" />
           <path
             d={paths.line}
-            stroke="#14213D"
+            stroke="#6C63FF"
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeWidth="3"
           />
-          <circle cx={paths.lastX} cy={paths.lastY} fill="#FCA311" r="5" />
+          <circle cx={paths.lastX} cy={paths.lastY} fill="#38B2AC" r="5" />
           <circle
             cx={paths.lastX}
             cy={paths.lastY}
             fill="none"
             r="9"
-            stroke="#14213D"
+            stroke="#6C63FF"
             strokeWidth="2"
           />
         </svg>
@@ -721,7 +721,7 @@ function TraderDetailsPage() {
           </p>
         </main>
 
-        <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-alpha-border bg-alpha-white/95 px-4 py-2.5 shadow-[0_-2px_10px_rgba(0,0,0,0.06)] backdrop-blur lg:hidden">
+        <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-alpha-border bg-alpha-white px-4 py-2.5 lg:hidden">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
             <div className="flex min-w-0 flex-col">
               <span className="text-base font-bold text-alpha-navy">

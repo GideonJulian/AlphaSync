@@ -156,7 +156,7 @@ function PositionCard({
   }
 
   return (
-    <article className="relative overflow-hidden rounded-xl border border-alpha-border bg-alpha-white transition-colors hover:border-alpha-navy/30">
+    <article className="relative overflow-hidden rounded-xl border border-alpha-border bg-alpha-white shadow-sm transition-[border-color,box-shadow] hover:border-alpha-navy/30 hover:shadow-md">
       {!pending && (
         <div
           className={`absolute inset-y-0 right-0 z-0 flex w-28 md:hidden ${
@@ -190,66 +190,69 @@ function PositionCard({
           type="button"
           onClick={handleSelect}
           aria-label={`View ${position.symbol} ${position.direction} position details`}
-          className="group min-w-0 flex-1 p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-alpha-navy sm:p-5"
+          className="group grid min-w-0 flex-1 grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2 p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-alpha-navy sm:p-5"
         >
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-            <div className="flex min-w-0 items-start gap-3 sm:gap-4">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-alpha-border/50 text-alpha-navy transition-colors group-hover:bg-alpha-navy group-hover:text-alpha-white">
-                <CandlestickChart aria-hidden="true" className="size-5" />
+          <span className="row-span-3 flex size-10 shrink-0 items-center justify-center self-center rounded-lg bg-alpha-border/50 text-alpha-navy transition-colors group-hover:bg-alpha-navy group-hover:text-alpha-white">
+            <CandlestickChart aria-hidden="true" className="size-5" />
+          </span>
+          <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-base font-bold tracking-tight text-alpha-navy">
+              {position.symbol}
+            </span>
+            <span
+              className={`rounded px-2 py-0.5 text-[10px] font-bold ${
+                position.direction === 'BUY'
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : 'bg-red-100 text-red-800'
+              }`}
+            >
+              {position.direction}
+            </span>
+            {pending && (
+              <span className="rounded bg-alpha-orange/20 px-2 py-0.5 text-[10px] font-semibold text-alpha-navy">
+                PENDING
               </span>
-              <span className="flex min-w-0 flex-col">
-                <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="text-base font-bold tracking-tight text-alpha-navy">
-                    {position.symbol}
-                  </span>
-                  <span
-                    className={`rounded px-2 py-0.5 text-[10px] font-bold ${
-                      position.direction === 'BUY'
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-red-100 text-red-800'
-                    }`}
-                  >
-                    {position.direction}
-                  </span>
-                  {pending && (
-                    <span className="rounded bg-alpha-orange/20 px-2 py-0.5 text-[10px] font-semibold text-alpha-navy">
-                      PENDING
-                    </span>
-                  )}
-                  <span className="text-xs text-alpha-navy/70">{position.lots} lots</span>
-                </span>
-                <span className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-alpha-navy/70">
-                  <span>{position.trader}</span>
-                  <span aria-hidden="true" className="text-alpha-border">•</span>
-                  <span>Copied {position.copied}</span>
-                  <span className="hidden text-alpha-border md:inline" aria-hidden="true">•</span>
-                  <span className="hidden md:inline">
-                    Entry: <strong className="font-medium text-alpha-black">{position.entry}</strong>
-                  </span>
-                  <span className="hidden text-alpha-border md:inline" aria-hidden="true">·</span>
-                  <span className="hidden md:inline">
-                    Current: <strong className="font-medium text-alpha-black">{position.current}</strong>
-                  </span>
-                </span>
+            )}
+            <span className="text-xs text-alpha-navy/70">{position.lots} lots</span>
+            <ChevronRight
+              aria-hidden="true"
+              className="ml-auto size-5 shrink-0 text-alpha-navy/40 transition-colors group-hover:text-alpha-navy"
+            />
+          </span>
+          <span className="flex min-w-0 flex-wrap items-center gap-x-2 text-xs text-alpha-navy/70">
+            <span>{position.trader}</span>
+            <span aria-hidden="true" className="text-alpha-border">•</span>
+            <span>Copied {position.copied}</span>
+            <span className="ml-auto hidden whitespace-nowrap text-alpha-navy/60 md:inline">
+              {position.movement}
+            </span>
+          </span>
+          <span className="grid min-w-0 grid-cols-3 gap-x-2 border-t border-alpha-border pt-2.5 sm:gap-x-4">
+            <span className="flex min-w-0 flex-col gap-1">
+              <span className="text-[9px] font-semibold uppercase tracking-wide text-alpha-navy/60 sm:text-[10px]">
+                Entry Price
               </span>
-            </div>
-            <span className="flex items-center justify-between gap-4 pl-[52px] md:justify-end md:pl-0">
-              <span className="flex items-center gap-3 text-xs text-alpha-navy/70 md:hidden">
-                <span>Entry: <strong className="font-medium text-alpha-black">{position.entry}</strong></span>
-                <span aria-hidden="true">·</span>
-                <span>Current: <strong className="font-medium text-alpha-black">{position.current}</strong></span>
-              </span>
-              <span className="flex shrink-0 items-center gap-1">
-                <span className={`text-sm font-bold ${isProfit ? 'text-emerald-700' : 'text-red-700'}`}>
-                  {formatMoney(position.pnl)}
-                </span>
-                <ChevronRight aria-hidden="true" className="size-5 text-alpha-navy/40 transition-colors group-hover:text-alpha-navy" />
+              <span className="truncate text-xs font-semibold text-alpha-black sm:text-sm">
+                {position.entry}
               </span>
             </span>
-            <span className="hidden text-right md:block">
-              <span className="block text-xs text-alpha-navy/60">{position.movement}</span>
+            <span className="flex min-w-0 flex-col gap-1">
+              <span className="text-[9px] font-semibold uppercase tracking-wide text-alpha-navy/60 sm:text-[10px]">
+                Current Price
+              </span>
+              <span className="truncate text-xs font-semibold text-alpha-black sm:text-sm">
+                {position.current}
+              </span>
             </span>
-          </div>
+            <span className="flex min-w-0 flex-col gap-1">
+              <span className="text-[9px] font-semibold uppercase tracking-wide text-alpha-navy/60 sm:text-[10px]">
+                Unrealized P/L
+              </span>
+              <span className={`truncate text-xs font-bold sm:text-sm ${isProfit ? 'text-emerald-700' : 'text-red-700'}`}>
+                {formatMoney(position.pnl)}
+              </span>
+            </span>
+          </span>
         </button>
         {!pending && (
           <>
@@ -258,7 +261,7 @@ function PositionCard({
               onClick={() => onClose(position)}
               aria-label={`Close ${position.symbol} position`}
               title="Close Position"
-              className="mr-3 flex size-10 shrink-0 flex-col items-center justify-center self-center rounded-lg border border-red-200 text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 md:hidden"
+              className="mr-3 flex size-11 shrink-0 flex-col items-center justify-center self-center rounded-lg border border-red-200 text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 lg:hidden"
             >
               <X aria-hidden="true" className="size-4" />
               <span className="text-[9px] font-semibold">Close</span>
@@ -267,7 +270,7 @@ function PositionCard({
               type="button"
               onClick={() => onClose(position)}
               aria-label={`Close ${position.symbol} position`}
-              className="mr-4 hidden shrink-0 items-center gap-1.5 self-center rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 md:inline-flex"
+              className="mr-4 hidden shrink-0 items-center gap-1.5 self-center rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 lg:inline-flex"
             >
               <X aria-hidden="true" className="size-4" />
               Close Position
@@ -343,9 +346,9 @@ function CopierPositionsPage() {
   }
 
   return (
-    <div className="min-h-screen min-w-0 overflow-x-hidden bg-[#f9f9f9] text-alpha-black">
-      <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-alpha-border bg-alpha-white/95 px-4 backdrop-blur md:hidden">
-        <Logo className="text-base uppercase" />
+    <div className="min-h-screen min-w-0 overflow-x-hidden text-alpha-black">
+      <header className="sticky top-0 z-20 flex h-16 items-center justify-end border-b border-alpha-border px-4 backdrop-blur md:hidden">
+        {/* <Logo className="text-base uppercase" /> */}
         <div className="flex items-center gap-2">
           <button
             type="button"

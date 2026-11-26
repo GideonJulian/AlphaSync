@@ -2,7 +2,6 @@ import {
   ArrowDownLeft,
   ArrowRight,
   ArrowUpRight,
-  Bell,
   ChartNoAxesCombined,
   CircleCheck,
   House,
@@ -55,22 +54,15 @@ function MobileDashboardMockup() {
       <div
         role="group"
         aria-label="AlphaSync mobile dashboard preview"
-        className="relative z-10 w-[min(100%,290px)] rounded-[2.6rem] border-[7px] border-alpha-black bg-alpha-black p-1.5 shadow-[0_28px_70px_-24px_rgba(20,33,61,0.42)] motion-safe:animate-[phone-float_7s_ease-in-out_infinite] motion-reduce:transform-none"
+        className="relative z-10 w-[min(100%,290px)] rounded-[2.3rem] border-[6px] border-alpha-navy bg-alpha-navy p-1.5 shadow-md"
       >
         <div className="overflow-hidden rounded-[2rem] bg-alpha-white">
           <div className="relative flex h-7 items-center justify-center bg-alpha-white">
             <span className="h-1.5 w-14 rounded-full bg-alpha-black" />
           </div>
           <div className="px-4 pb-3">
-            <header className="flex items-center justify-between border-b border-alpha-border pb-3">
+            <header className="border-b border-alpha-border pb-3">
               <LandingBrand compact />
-              <span
-                aria-hidden="true"
-                className="relative flex size-8 items-center justify-center rounded-full text-alpha-navy"
-              >
-                <Bell aria-hidden="true" className="size-[17px]" />
-                <span className="absolute right-1 top-1 size-1.5 rounded-full bg-alpha-orange" />
-              </span>
             </header>
 
             <section aria-label="Account overview" className="pt-4">
@@ -89,7 +81,7 @@ function MobileDashboardMockup() {
                   </div>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-alpha-border px-2 py-1 text-[9px] font-semibold text-alpha-navy">
-                  <span className="size-1.5 rounded-full bg-alpha-orange motion-safe:animate-[live-pulse_2s_ease-in-out_infinite]" />
+                  <span className="size-1.5 rounded-full bg-alpha-orange" />
                   Copying Active
                 </span>
               </div>
@@ -104,7 +96,7 @@ function MobileDashboardMockup() {
                       $12,840<span className="text-sm">.50</span>
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-0.5 rounded-md bg-alpha-border/50 px-1.5 py-1 text-[10px] font-semibold text-alpha-navy motion-safe:animate-[balance-refresh_6s_ease-in-out_infinite]">
+                  <span className="inline-flex items-center gap-0.5 rounded-md bg-alpha-border/50 px-1.5 py-1 text-[10px] font-semibold text-alpha-navy">
                     <ArrowUpRight aria-hidden="true" className="size-3" />
                     4.82%
                   </span>
@@ -173,25 +165,6 @@ function MobileDashboardMockup() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-14 left-0 z-20 hidden items-center gap-2.5 rounded-xl border border-alpha-border bg-alpha-white px-3 py-2.5 shadow-lg motion-safe:animate-[trade-toast_7s_ease-in-out_infinite] sm:flex">
-        <span className="flex size-8 items-center justify-center rounded-full bg-alpha-border/60 text-alpha-navy">
-          <CircleCheck aria-hidden="true" className="size-4" />
-        </span>
-        <span>
-          <span className="block text-[11px] font-semibold text-alpha-navy">
-            Position copied
-          </span>
-          <span className="block text-[10px] text-alpha-navy/60">
-            XAU / USD · Buy
-          </span>
-        </span>
-      </div>
-      <div className="pointer-events-none absolute right-0 top-16 z-20 hidden items-center gap-2 rounded-xl border border-alpha-border bg-alpha-white px-3 py-2 shadow-lg sm:flex">
-        <ShieldCheck aria-hidden="true" className="size-4 text-alpha-navy" />
-        <span className="text-[10px] font-medium text-alpha-navy">
-          Your account. Your control.
-        </span>
-      </div>
     </div>
   )
 }
@@ -202,12 +175,9 @@ function HeroSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div className="flex flex-col justify-center lg:py-12">
-            <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-alpha-border bg-alpha-white px-3 py-1.5">
-              <span className="size-2 rounded-full bg-alpha-orange" />
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-alpha-navy">
-                One platform. Two ways to trade.
-              </span>
-            </div>
+            <p className="mb-6 text-[11px] font-semibold uppercase tracking-wider text-alpha-navy/70">
+              One platform. Two ways to trade.
+            </p>
             <h1 className="mb-5 max-w-2xl text-4xl font-semibold leading-tight tracking-tight text-alpha-black sm:text-5xl lg:text-[56px] lg:leading-[1.08]">
               Trade smarter.
               <br />

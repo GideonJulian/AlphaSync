@@ -35,7 +35,7 @@ function RoleSelector({ onSelect, selectedRole }) {
               role="radio"
               aria-checked={selected}
               onClick={() => onSelect(id)}
-              className={`relative flex min-h-[110px] flex-col justify-between rounded-lg bg-alpha-white p-3 text-left shadow-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alpha-orange motion-reduce:transition-none lg:h-28 lg:min-h-0 lg:rounded-xl lg:p-3.5 ${
+              className={`relative flex min-h-[110px] flex-col justify-between rounded-lg bg-alpha-white p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alpha-orange motion-reduce:transition-none lg:h-28 lg:min-h-0 lg:rounded-xl lg:p-3.5 ${
                 selected
                   ? 'outline outline-2 outline-alpha-navy lg:border-2 lg:bg-alpha-border/30 lg:outline-none'
                   : 'outline outline-1 outline-alpha-border hover:bg-alpha-border/30 lg:border lg:hover:bg-alpha-white lg:outline-none'

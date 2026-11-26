@@ -45,7 +45,7 @@ function NavigationItem({ item }) {
       <span
         aria-disabled="true"
         title={`${label} is not available yet`}
-        className="flex min-w-0 flex-1 cursor-not-allowed flex-col items-center justify-center gap-0.5 rounded-lg py-1 text-alpha-navy/70 opacity-45"
+        className="flex min-h-12 min-w-0 flex-1 cursor-not-allowed flex-col items-center justify-center gap-0.5 rounded-lg py-1 text-alpha-navy/70 opacity-45"
       >
         <NavigationContent icon={Icon} label={label} />
       </span>
@@ -58,7 +58,7 @@ function NavigationItem({ item }) {
         to={to}
         end={end}
         className={({ isActive }) =>
-          `flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg py-1 transition-colors ${
+          `flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg py-1 transition-colors ${
             isActive ? 'text-alpha-navy' : 'text-alpha-navy/70 hover:text-alpha-navy'
           }`
         }

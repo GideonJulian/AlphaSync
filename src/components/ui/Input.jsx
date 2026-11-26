@@ -30,10 +30,10 @@ function Input({
         id={inputId}
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
-        className={`w-full rounded-lg border bg-alpha-white px-3 py-2 text-alpha-black outline-none transition focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`min-h-11 w-full rounded-lg border bg-alpha-white px-3 py-2 text-alpha-black outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
           error
             ? 'border-red-700 focus:border-red-700 focus:ring-red-700/10'
-            : 'border-alpha-border focus:border-alpha-navy focus:ring-alpha-navy/10'
+            : 'border-alpha-border'
         } ${className}`}
         {...props}
       />

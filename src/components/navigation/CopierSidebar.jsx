@@ -22,9 +22,7 @@ function CopierSidebar() {
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 select-none flex-col justify-between border-r border-alpha-border bg-alpha-white md:flex">
       <div className="flex flex-col">
         <div className="flex h-16 items-center gap-2 border-b border-alpha-border px-6">
-          <span className="flex size-8 items-center justify-center rounded bg-alpha-navy text-alpha-orange">
-            <ArrowLeftRight aria-hidden="true" className="size-5" />
-          </span>
+          <ArrowLeftRight aria-hidden="true" className="size-5 text-alpha-orange" />
           <span className="text-base font-bold tracking-tight text-alpha-navy">
             AlphaSync
           </span>
@@ -38,9 +36,9 @@ function CopierSidebar() {
         </div>
       </div>
       <div className="border-t border-alpha-border p-3">
-        <div className="flex items-center justify-between gap-2 rounded-lg bg-alpha-border/40 p-2 transition-colors hover:bg-alpha-border">
+        <div className="flex items-center justify-between gap-2 rounded-xl bg-alpha-white p-2 shadow-inset transition-colors hover:bg-alpha-border/30">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-alpha-navy text-alpha-white">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-alpha-orange text-alpha-white">
               <UserRound aria-hidden="true" className="size-[18px]" />
             </span>
             <div className="flex min-w-0 flex-col">

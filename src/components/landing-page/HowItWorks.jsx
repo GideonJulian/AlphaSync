@@ -1,12 +1,4 @@
-import {
-  ArrowUpRight,
-  Check,
-  Compass,
-  Link2,
-  Settings2,
-  ShieldCheck,
-  UsersRound,
-} from 'lucide-react'
+import { Check } from 'lucide-react'
 
 const copierSteps = [
   {
@@ -14,21 +6,18 @@ const copierSteps = [
     title: 'Discover',
     description:
       'Explore verified master traders and compare their trading strategies and performance.',
-    Icon: Compass,
   },
   {
     number: '02',
     title: 'Connect your broker account',
     description:
       'Connect your broker trading account to AlphaSync using your MT5 account number, broker and server details, and required investor login credentials. Never provide your broker master password or withdrawal credentials.',
-    Icon: Link2,
   },
   {
     number: '03',
     title: 'Start copying',
     description:
       'Choose a strategy, configure your risk preferences and activate automated trade copying.',
-    Icon: Settings2,
   },
 ]
 
@@ -38,31 +27,25 @@ const traderSteps = [
     title: 'Connect your broker account',
     description:
       'Link your broker trading account using the required MT5 account credentials, including broker and server details and investor login credentials where applicable. Never provide your broker master password or withdrawal credentials.',
-    Icon: Link2,
   },
   {
     number: '02',
     title: 'Set up your strategy',
     description:
       'Configure your trading strategy and complete the required verification process.',
-    Icon: ShieldCheck,
   },
   {
     number: '03',
     title: 'Publish and earn',
     description:
       'Publish your strategy, attract subscribers and earn revenue from your trading expertise.',
-    Icon: UsersRound,
   },
 ]
 
-function Journey({ Icon, label, steps, title }) {
+function Journey({ label, steps, title }) {
   return (
-    <article className="rounded-2xl border border-alpha-border bg-alpha-white p-5 sm:p-7 lg:p-8">
-      <div className="mb-5 flex items-center gap-3 border-b border-alpha-border pb-5">
-        <span className="flex size-10 items-center justify-center rounded-xl bg-alpha-border/50 text-alpha-navy">
-          <Icon aria-hidden="true" className="size-5" />
-        </span>
+    <article className="rounded-xl border border-alpha-border bg-alpha-white p-5 sm:p-7 lg:p-8">
+      <div className="mb-5 border-b border-alpha-border pb-5">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-wider text-alpha-navy/60">
             {label}
@@ -74,21 +57,13 @@ function Journey({ Icon, label, steps, title }) {
       </div>
 
       <ol className="space-y-5">
-        {steps.map(({ description, Icon, number, title: stepTitle }) => (
+        {steps.map(({ description, number, title: stepTitle }) => (
           <li key={number} className="flex gap-3">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-alpha-border text-[11px] font-semibold text-alpha-navy">
               {number}
             </span>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
-                <Icon
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-alpha-navy/60"
-                />
-                <h4 className="text-sm font-semibold text-alpha-navy">
-                  {stepTitle}
-                </h4>
-              </div>
+              <h4 className="text-sm font-semibold text-alpha-navy">{stepTitle}</h4>
               <p className="mt-1 text-sm leading-relaxed text-alpha-navy/70">
                 {description}
               </p>
@@ -121,13 +96,11 @@ function HowItWorks() {
         </div>
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
           <Journey
-            Icon={Compass}
             label="For Copiers"
             title="Discover strategies and start copying."
             steps={copierSteps}
           />
           <Journey
-            Icon={ArrowUpRight}
             label="For Master Traders"
             title="Publish your strategy and grow."
             steps={traderSteps}

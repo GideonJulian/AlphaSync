@@ -3,10 +3,10 @@ import Logo from '../common/Logo.jsx'
 
 function DashboardHeader({ search, onSearchChange }) {
   return (
-    <header className="-mx-4 -mt-4 sticky top-0 z-20 flex flex-row items-center justify-between gap-2 border-b border-alpha-border bg-alpha-white px-4 py-3 sm:-mx-8 sm:-mt-5 sm:px-8 md:static md:mx-0 md:mt-0 md:gap-4 md:rounded-xl md:border md:px-8 md:py-4">
+    <header className="-mx-4 -mt-4 sticky top-0 z-20 flex flex-row items-center justify-between gap-2 border-b border-alpha-border bg-alpha-white px-4 py-3 sm:-mx-8 sm:-mt-5 sm:px-8 md:static md:mx-0 md:mt-0 md:gap-4 md:border-0 md:bg-transparent md:px-0 md:py-0">
       <div className="flex items-center justify-between gap-6">
         <Logo />
-        <label className="hidden h-10 w-72 items-center gap-2 rounded-lg border border-alpha-border px-3 text-alpha-navy/70 md:flex">
+        <label className="hidden w-72 items-center gap-2 text-alpha-navy/70 md:flex">
           <Search aria-hidden="true" className="size-5 shrink-0" />
           <span className="sr-only">Search strategies or traders</span>
           <input
@@ -14,7 +14,7 @@ function DashboardHeader({ search, onSearchChange }) {
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search strategies or traders"
-            className="min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-alpha-black outline-none placeholder:text-alpha-navy/60 focus:ring-0"
+            className="min-h-11 min-w-0 flex-1 px-3 text-sm text-alpha-black outline-none placeholder:text-alpha-placeholder focus:ring-0"
           />
         </label>
       </div>

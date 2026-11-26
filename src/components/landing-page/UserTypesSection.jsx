@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Compass, RadioTower } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const audiences = [
@@ -8,7 +8,6 @@ const audiences = [
     description:
       'Find a trading approach that fits you, then decide how it runs in your broker trading account.',
     action: 'Explore Strategies',
-    Icon: Compass,
     benefits: [
       'Discover verified master traders.',
       'Compare strategies and performance.',
@@ -23,7 +22,6 @@ const audiences = [
     description:
       'Share your strategy with a wider community and build a subscriber base around your track record.',
     action: 'Become a Trader',
-    Icon: RadioTower,
     benefits: [
       'Share your trading strategies.',
       'Connect and verify your broker trading account.',
@@ -56,14 +54,11 @@ function UserTypesSection() {
         </div>
         <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6">
           {audiences.map(
-            ({ action, benefits, category, description, Icon, title }) => (
+            ({ action, benefits, category, description, title }) => (
               <article
                 key={category}
-                className="flex h-full flex-col rounded-2xl border border-alpha-border bg-alpha-white p-6 sm:p-8 lg:p-9"
+                className="flex h-full flex-col rounded-xl border border-alpha-border bg-alpha-white p-6 sm:p-8 lg:p-9"
               >
-                <div className="mb-6 flex size-12 items-center justify-center rounded-xl border border-alpha-border bg-alpha-border/30 text-alpha-navy">
-                  <Icon aria-hidden="true" className="size-6" />
-                </div>
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-alpha-navy/60">
                   {category}
                 </span>
